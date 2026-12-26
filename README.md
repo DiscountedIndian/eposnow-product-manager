@@ -2,7 +2,27 @@
 
 Excel-driven Playwright automation for the EPOS Now Back Office: add new products or update prices, driven by barcode lookup.
 
+## Prerequisites
+* **Windows** (to use the `.bat` launchers)
+* **[Node.js](https://nodejs.org) (v20 LTS or newer recommended)** — make sure *"Add to PATH"* is ticked during installation.
+
+## First-Time Setup (Personal Machines)
+If you downloaded this project on a personal computer and experience errors when double-clicking `run-ui.bat`:
+
+1. Open **Command Prompt (CMD)** in the extracted project folder.
+2. Ensure `npm` is pointing to the public npm registry:
+   ```cmd
+   npm config set registry https://npmjs.org
+   ```
+3. Install dependencies and Playwright browsers:
+   ```cmd
+   npm install
+   npx playwright install chromium
+   ```
+   *(Note: If you encounter an `ENOTFOUND` error mentioning a private/corporate registry, delete `package-lock.json` in the project folder and re-run `npm install`.)*
+
 ## Quick start
+
 1. Double-click `run-ui.bat` (first run installs dependencies and creates `.env` – fill in `EPOS_EMAIL` / `EPOS_PASSWORD`).
 2. In the page that opens: download the template, fill it in, choose the file, leave **Dry run** ticked, click **Start**.
 3. When the log says the MFA page is showing, type the SMS code in the page (or in the browser). You have `MFA_WAIT_MINUTES` (default 3).
@@ -45,4 +65,3 @@ After all rows are processed and at least one product was added/updated, the too
 
 ## Multiple workers
 Set `WORKERS=2` or `3` in .env (max 3, default 1). Rows are split across separate browser windows sharing one login (MFA is entered once). Rows with the same barcode always go to the same worker, and Cloud Sync runs once at the very end after all workers finish. Use 1 if you see errors/timeouts from EPOS.
-
